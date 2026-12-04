@@ -242,6 +242,23 @@ footer a { color: var(--ink-dim); }
 }
 .top:hover { background: var(--water); color: var(--bg); }
 
+/* ── ИЛЛЮСТРАЦИИ (SVG-схемы) ───────────────────────────── */
+.fig {
+  margin: 22px 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+.fig svg { display: block; width: 100%; height: auto; }
+.fig figcaption {
+  font-family: var(--mono); font-size: 12px; line-height: 1.55;
+  color: var(--ink-dim); margin-top: 12px;
+  padding-top: 10px; border-top: 1px dashed var(--line);
+}
+.fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 620px) { .fig-grid { grid-template-columns: 1fr; } }
+
 @media (max-width: 620px) {
   .hdr nav { width: 100%; margin-left: 0; }
   main { padding: 24px 15px 80px; }
