@@ -1,0 +1,249 @@
+/* ═══════════════════════════════════════════════════════════
+   СЕРВИС-СХЕМА — дизайн-система сайта ремонта стиральных машин
+   Стиль: чертёж сервисного мануала. Графит + вода + электрика.
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --bg:        #0d1117;
+  --bg-2:      #131a24;
+  --panel:     #161d29;
+  --panel-2:   #1c2533;
+  --line:      #2a3444;
+  --line-2:    #3a4658;
+  --ink:       #d7e0ec;
+  --ink-dim:   #8b98ab;
+  --water:     #38bdf8;
+  --water-dim: #1e6f9e;
+  --power:     #fb923c;
+  --power-dim: #9a5518;
+  --ok:        #4ade80;
+  --warn:      #fbbf24;
+  --danger:    #f87171;
+  --mono:      ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  --sans:      -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  /* чертёжная сетка на фоне */
+  background-image:
+    linear-gradient(rgba(56,189,248,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  min-height: 100vh;
+}
+
+/* ── ШАПКА ─────────────────────────────────────────────── */
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(13,17,23,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.hdr {
+  max-width: 1100px; margin: 0 auto;
+  padding: 14px 20px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.logo {
+  font-family: var(--mono);
+  font-size: 17px; font-weight: 700;
+  letter-spacing: .5px;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 9px;
+}
+.logo b { color: var(--water); }
+.logo .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--power);
+  box-shadow: 0 0 10px var(--power);
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+.hdr nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.hdr nav a {
+  font-family: var(--mono); font-size: 12px;
+  color: var(--ink-dim); text-decoration: none;
+  padding: 6px 11px; border-radius: 6px;
+  border: 1px solid transparent;
+  transition: .18s;
+}
+.hdr nav a:hover { color: var(--water); border-color: var(--water-dim); background: rgba(56,189,248,.07); }
+
+/* ── КОНТЕЙНЕР ─────────────────────────────────────────── */
+main { max-width: 1100px; margin: 0 auto; padding: 34px 20px 90px; }
+
+h1 {
+  font-family: var(--mono);
+  font-size: clamp(24px, 5vw, 38px);
+  line-height: 1.15; margin-bottom: 12px;
+  color: #fff;
+}
+h1 span { color: var(--water); }
+h2 {
+  font-family: var(--mono);
+  font-size: clamp(19px, 3.4vw, 25px);
+  margin: 44px 0 16px; color: #fff;
+  padding-left: 13px;
+  border-left: 4px solid var(--water);
+}
+h3 {
+  font-family: var(--mono);
+  font-size: 17px; margin: 26px 0 10px;
+  color: var(--power);
+}
+p { margin-bottom: 13px; color: var(--ink); }
+a { color: var(--water); }
+strong { color: #fff; }
+code {
+  font-family: var(--mono); font-size: .89em;
+  background: var(--panel-2); color: var(--water);
+  padding: 2px 6px; border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+/* ── ГЕРОЙ ─────────────────────────────────────────────── */
+.hero {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(150deg, var(--panel), var(--bg-2));
+  padding: 34px 28px;
+  margin-bottom: 34px;
+  position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ""; position: absolute; right: -70px; top: -70px;
+  width: 240px; height: 240px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(56,189,248,.16), transparent 70%);
+}
+.hero p { max-width: 660px; color: var(--ink-dim); }
+.badge {
+  display: inline-block; font-family: var(--mono); font-size: 11px;
+  letter-spacing: 1.4px; text-transform: uppercase;
+  color: var(--power); border: 1px solid var(--power-dim);
+  padding: 4px 11px; border-radius: 20px; margin-bottom: 16px;
+}
+
+/* ── СЕТКА КАРТОЧЕК ────────────────────────────────────── */
+.grid {
+  display: grid; gap: 15px;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+}
+.card {
+  display: block; text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--panel);
+  padding: 19px 18px;
+  transition: .2s;
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--water);
+  transform: scaleY(0); transform-origin: top; transition: .25s;
+}
+.card:hover { border-color: var(--line-2); transform: translateY(-3px); background: var(--panel-2); }
+.card:hover::before { transform: scaleY(1); }
+.card .ic { font-size: 27px; margin-bottom: 9px; display: block; }
+.card h3 { margin: 0 0 6px; color: #fff; font-size: 16px; }
+.card p { font-size: 13.5px; color: var(--ink-dim); margin: 0; line-height: 1.5; }
+.card .n {
+  position: absolute; right: 13px; top: 11px;
+  font-family: var(--mono); font-size: 11px; color: var(--line-2);
+}
+
+/* ── БЛОКИ-ПРЕДУПРЕЖДЕНИЯ ──────────────────────────────── */
+.note {
+  border-radius: 11px; padding: 15px 17px; margin: 18px 0;
+  border-left: 4px solid var(--water);
+  background: rgba(56,189,248,.07);
+  font-size: 14.5px;
+}
+.note.warn   { border-color: var(--warn);   background: rgba(251,191,36,.08); }
+.note.danger { border-color: var(--danger); background: rgba(248,113,113,.09); }
+.note.ok     { border-color: var(--ok);     background: rgba(74,222,128,.07); }
+.note b { color: #fff; }
+
+/* ── ШАГИ ──────────────────────────────────────────────── */
+.steps { counter-reset: s; list-style: none; margin: 18px 0; }
+.steps li {
+  counter-increment: s;
+  position: relative; padding: 0 0 18px 52px;
+  border-left: 2px solid var(--line);
+  margin-left: 15px;
+}
+.steps li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.steps li::before {
+  content: counter(s);
+  position: absolute; left: -16px; top: -2px;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--panel-2); border: 2px solid var(--water);
+  color: var(--water); font-family: var(--mono); font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.steps li b { color: #fff; display: block; margin-bottom: 3px; }
+
+/* ── ТАБЛИЦА ───────────────────────────────────────────── */
+.tbl-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 11px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 480px; }
+th {
+  background: var(--panel-2); color: var(--water);
+  font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+  letter-spacing: .7px; text-align: left; padding: 11px 13px;
+  border-bottom: 1px solid var(--line);
+}
+td { padding: 10px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(56,189,248,.04); }
+td code { font-size: 12.5px; }
+
+/* ── СПИСКИ ────────────────────────────────────────────── */
+ul.plain, ol.plain { margin: 12px 0 16px 22px; }
+ul.plain li, ol.plain li { margin-bottom: 7px; }
+ul.check { list-style: none; margin: 14px 0; }
+ul.check li { padding-left: 27px; position: relative; margin-bottom: 8px; }
+ul.check li::before { content: "▸"; position: absolute; left: 6px; color: var(--water); }
+
+/* ── ПОДВАЛ ────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 20px; text-align: center;
+  font-family: var(--mono); font-size: 12px; color: var(--ink-dim);
+}
+footer a { color: var(--ink-dim); }
+
+/* ── ХЛЕБНЫЕ КРОШКИ ────────────────────────────────────── */
+.crumbs {
+  font-family: var(--mono); font-size: 12px;
+  color: var(--ink-dim); margin-bottom: 20px;
+}
+.crumbs a { color: var(--ink-dim); text-decoration: none; }
+.crumbs a:hover { color: var(--water); }
+
+/* ── КНОПКА НАВЕРХ ─────────────────────────────────────── */
+.top {
+  position: fixed; right: 18px; bottom: 18px; z-index: 40;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--panel-2); border: 1px solid var(--line-2);
+  color: var(--water); font-size: 19px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; transition: .2s;
+}
+.top:hover { background: var(--water); color: var(--bg); }
+
+@media (max-width: 620px) {
+  .hdr nav { width: 100%; margin-left: 0; }
+  main { padding: 24px 15px 80px; }
+  .hero { padding: 24px 19px; }
+}
