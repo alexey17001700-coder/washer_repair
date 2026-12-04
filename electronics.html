@@ -248,6 +248,152 @@
     <b>✅ Профилактика.</b> Скачки напряжения — главный враг платы. Поставь стабилизатор или хотя бы сетевой фильтр. Не оставляй машину включённой в розетку постоянно. Раз в год протирай плату от пыли — она греется и собирает влагу.
   </div>
 
+  <h2>Платы по брендам — компоновка и болячки</h2>
+  <p>Плата <b>не одна на все модели</b>. Даже внутри одного бренда у разных серий платы отличаются: другая распиновка разъёмов, другой процессор, своя прошивка. Платы <b>не взаимозаменяемы</b> между брендами — поставишь «похожую», сгорит мотор или ТЭН.</p>
+  <p>Но <b>типовая компоновка</b> у бренда повторяется — по ней можно понять, что где искать. Ниже — типовые раскладки. Это <b>схемы, а не фото конкретных плат</b>: распиновку всегда сверяй по маркировке на своей плате.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 420 210" role="img" aria-label="Типовая плата LG с инверторным модулем">
+    <rect x="14" y="14" width="392" height="182" rx="10" fill="#141c28" stroke="#22c55e" stroke-width="2"/>
+    <text x="26" y="36" fill="#22c55e" font-family="monospace" font-size="11">LG · типовая компоновка</text>
+    <rect x="30" y="48" width="86" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="73" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">БП</text>
+    <text x="73" y="84" fill="#8b98ab" font-family="monospace" font-size="8" text-anchor="middle">310В→5/12В</text>
+    <rect x="126" y="48" width="86" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="169" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">MCU</text>
+    <text x="169" y="84" fill="#8b98ab" font-family="monospace" font-size="8" text-anchor="middle">прошивка</text>
+    <rect x="222" y="48" width="80" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="262" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">реле</text>
+    <text x="262" y="84" fill="#8b98ab" font-family="monospace" font-size="8" text-anchor="middle">ТЭН, помпа</text>
+    <rect x="312" y="48" width="82" height="50" rx="6" fill="#2a1f12" stroke="#f59e0b" stroke-width="2"/>
+    <text x="353" y="68" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">ИНВЕРТОР</text>
+    <text x="353" y="82" fill="#f59e0b" font-family="monospace" font-size="8" text-anchor="middle">модуль IGBT</text>
+    <rect x="30" y="112" width="364" height="34" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="212" y="133" fill="#8b98ab" font-family="monospace" font-size="9" text-anchor="middle">разъёмы: мотор · ТЭН · помпа · клапаны · датчики · замок</text>
+    <text x="212" y="172" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">Direct Drive: инвертор часто отдельным блоком</text>
+  </svg>
+  <figcaption><b>LG.</b> Плата сверху за панелью управления. У моделей с Direct Drive мотором управляет <b>отдельный инверторный модуль</b> (IGBT) — он и летит чаще всего. Проверяй его отдельно от основной платы. Часть платы залита компаундом — ремонт затруднён.</figcaption>
+  </figure>
+
+  <figure class="fig">
+  <svg viewBox="0 0 420 210" role="img" aria-label="Типовая плата Samsung">
+    <rect x="14" y="14" width="392" height="182" rx="10" fill="#141c28" stroke="#22c55e" stroke-width="2"/>
+    <text x="26" y="36" fill="#22c55e" font-family="monospace" font-size="11">Samsung · типовая компоновка</text>
+    <rect x="30" y="48" width="96" height="50" rx="6" fill="#2a1f12" stroke="#f59e0b" stroke-width="2"/>
+    <text x="78" y="68" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">БП</text>
+    <text x="78" y="82" fill="#f59e0b" font-family="monospace" font-size="8" text-anchor="middle">конденсаторы</text>
+    <rect x="136" y="48" width="86" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="179" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">MCU</text>
+    <rect x="232" y="48" width="80" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="272" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">реле</text>
+    <rect x="322" y="48" width="72" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="358" y="68" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">дисплей</text>
+    <text x="358" y="82" fill="#8b98ab" font-family="monospace" font-size="8" text-anchor="middle">шлейф</text>
+    <rect x="30" y="112" width="364" height="34" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="212" y="133" fill="#8b98ab" font-family="monospace" font-size="9" text-anchor="middle">разъёмы: мотор · ТЭН · помпа · клапаны · прессостат</text>
+    <text x="212" y="172" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">частая болячка: вздутые конденсаторы БП</text>
+  </svg>
+  <figcaption><b>Samsung.</b> Плата сверху, дисплей часто на <b>отдельной плате</b> и связан шлейфом — если «не горят индикаторы», проверь сначала шлейф, потом основную плату. Типичная неисправность — <b>вздутые электролиты в блоке питания</b> (машина «глючит», самопроизвольно меняет программу).</figcaption>
+  </figure>
+
+  <figure class="fig">
+  <svg viewBox="0 0 420 210" role="img" aria-label="Типовая плата Bosch Siemens">
+    <rect x="14" y="14" width="392" height="182" rx="10" fill="#141c28" stroke="#22c55e" stroke-width="2"/>
+    <text x="26" y="36" fill="#22c55e" font-family="monospace" font-size="11">Bosch / Siemens · типовая компоновка</text>
+    <rect x="30" y="48" width="86" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="73" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">БП</text>
+    <rect x="126" y="48" width="86" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="169" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">MCU</text>
+    <rect x="222" y="48" width="86" height="50" rx="6" fill="#2a1f12" stroke="#f59e0b" stroke-width="2"/>
+    <text x="265" y="68" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">реле ТЭНа</text>
+    <text x="265" y="82" fill="#f59e0b" font-family="monospace" font-size="8" text-anchor="middle">16 А</text>
+    <rect x="318" y="48" width="76" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="356" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">датчики</text>
+    <rect x="30" y="112" width="364" height="34" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="212" y="133" fill="#8b98ab" font-family="monospace" font-size="9" text-anchor="middle">разъёмы: мотор · ТЭН · помпа · клапаны · NTC</text>
+    <text x="212" y="172" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">частая болячка: влага снизу → окисление дорожек</text>
+  </svg>
+  <figcaption><b>Bosch / Siemens.</b> У многих моделей плата стоит <b>внизу за передней панелью</b> — ближе к полу, поэтому страдает от протечек и влаги. Классика: зелёный налёт, окисленные дорожки, «работает через раз». Промыть спиртом, пропаять, покрыть лаком.</figcaption>
+  </figure>
+
+  <figure class="fig">
+  <svg viewBox="0 0 420 210" role="img" aria-label="Типовая плата Indesit Ariston">
+    <rect x="14" y="14" width="392" height="182" rx="10" fill="#141c28" stroke="#22c55e" stroke-width="2"/>
+    <text x="26" y="36" fill="#22c55e" font-family="monospace" font-size="11">Indesit / Ariston · типовая компоновка</text>
+    <rect x="30" y="48" width="100" height="50" rx="6" fill="#2a1f12" stroke="#f59e0b" stroke-width="2"/>
+    <text x="80" y="68" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">БП</text>
+    <text x="80" y="82" fill="#f59e0b" font-family="monospace" font-size="8" text-anchor="middle">слабое место</text>
+    <rect x="140" y="48" width="86" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="183" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">MCU</text>
+    <rect x="236" y="48" width="76" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="274" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">реле</text>
+    <rect x="322" y="48" width="72" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="358" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">кнопки</text>
+    <rect x="30" y="112" width="364" height="34" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="212" y="133" fill="#8b98ab" font-family="monospace" font-size="9" text-anchor="middle">разъёмы: мотор · ТЭН · помпа · клапаны · прессостат</text>
+    <text x="212" y="172" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">частая болячка: выгорает блок питания</text>
+  </svg>
+  <figcaption><b>Indesit / Ariston.</b> Платы простые, ремонтопригодные, сверху за панелью. Главная болячка — <b>блок питания</b>: выгорает при скачках напряжения. Часто ремонт дешевле замены: меняются конденсаторы, диодный мост, ШИМ-микросхема.</figcaption>
+  </figure>
+
+  <figure class="fig">
+  <svg viewBox="0 0 420 210" role="img" aria-label="Типовая плата Whirlpool">
+    <rect x="14" y="14" width="392" height="182" rx="10" fill="#141c28" stroke="#22c55e" stroke-width="2"/>
+    <text x="26" y="36" fill="#22c55e" font-family="monospace" font-size="11">Whirlpool · типовая компоновка</text>
+    <rect x="30" y="48" width="86" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="73" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">БП</text>
+    <rect x="126" y="48" width="86" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="169" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">MCU</text>
+    <rect x="222" y="48" width="86" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="265" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">реле</text>
+    <rect x="318" y="48" width="76" height="50" rx="6" fill="#2a1f12" stroke="#f59e0b" stroke-width="2"/>
+    <text x="356" y="68" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">РАЗЪЁМЫ</text>
+    <text x="356" y="82" fill="#f59e0b" font-family="monospace" font-size="8" text-anchor="middle">пайка</text>
+    <rect x="30" y="112" width="364" height="34" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="212" y="133" fill="#8b98ab" font-family="monospace" font-size="9" text-anchor="middle">разъёмы: мотор · ТЭН · помпа · клапаны · замок</text>
+    <text x="212" y="172" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">частая болячка: трещины пайки у разъёмов</text>
+  </svg>
+  <figcaption><b>Whirlpool.</b> Плата сверху. Характерная неисправность — <b>трещины в пайке у разъёмов</b> (машина «работает через раз», реагирует на нажатие панели). Лечится пропайкой всех выводов разъёмов и крупных деталей — без замены платы.</figcaption>
+  </figure>
+
+  <figure class="fig">
+  <svg viewBox="0 0 420 210" role="img" aria-label="Типовая плата Electrolux AEG">
+    <rect x="14" y="14" width="392" height="182" rx="10" fill="#141c28" stroke="#22c55e" stroke-width="2"/>
+    <text x="26" y="36" fill="#22c55e" font-family="monospace" font-size="11">Electrolux / AEG · типовая компоновка</text>
+    <rect x="30" y="48" width="86" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="73" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">БП</text>
+    <rect x="126" y="48" width="86" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="169" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">MCU</text>
+    <rect x="222" y="48" width="86" height="50" rx="6" fill="#2a1f12" stroke="#f59e0b" stroke-width="2"/>
+    <text x="265" y="68" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">ИНВЕРТОР</text>
+    <text x="265" y="82" fill="#f59e0b" font-family="monospace" font-size="8" text-anchor="middle">IGBT</text>
+    <rect x="318" y="48" width="76" height="50" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="356" y="70" fill="#4ade80" font-family="monospace" font-size="9" text-anchor="middle">дисплей</text>
+    <rect x="30" y="112" width="364" height="34" rx="6" fill="#1c2533" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="212" y="133" fill="#8b98ab" font-family="monospace" font-size="9" text-anchor="middle">разъёмы: мотор · ТЭН · помпа · клапаны · датчики</text>
+    <text x="212" y="172" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">частая болячка: инверторный модуль</text>
+  </svg>
+  <figcaption><b>Electrolux / AEG.</b> У инверторных моделей управление мотором вынесено на <b>инверторный модуль</b> (часто отдельная плата у бака). Симптомы его смерти: мотор дёргается, не набирает обороты, ошибка связи с мотором. Прозванивай IGBT-модуль отдельно.</figcaption>
+  </figure>
+
+  <h3>Сводная таблица по брендам</h3>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Бренд</th><th>Где стоит плата</th><th>Мотор</th><th>Частая болячка</th></tr>
+      <tr><td><b>LG</b></td><td>Сверху за панелью</td><td>Инверторный (Direct Drive)</td><td>Инверторный модуль, компаунд</td></tr>
+      <tr><td><b>Samsung</b></td><td>Сверху за панелью</td><td>Коллекторный / инверторный</td><td>Конденсаторы БП, шлейф дисплея</td></tr>
+      <tr><td><b>Bosch / Siemens</b></td><td>Часто снизу за передней панелью</td><td>Коллекторный</td><td>Влага, окисление дорожек</td></tr>
+      <tr><td><b>Indesit / Ariston</b></td><td>Сверху за панелью</td><td>Коллекторный</td><td>Выгорает блок питания</td></tr>
+      <tr><td><b>Whirlpool</b></td><td>Сверху за панелью</td><td>Коллекторный</td><td>Трещины пайки у разъёмов</td></tr>
+      <tr><td><b>Electrolux / AEG</b></td><td>Сверху / у бака</td><td>Инверторный</td><td>Инверторный модуль</td></tr>
+      <tr><td><b>Beko / Candy / Atlant</b></td><td>Сверху за панелью</td><td>Коллекторный</td><td>Реле, конденсаторы БП</td></tr>
+    </table>
+  </div>
+
+  <div class="note warn">
+    <b>❗ Как не купить «не ту» плату.</b> На плате есть <b>артикул</b> (наклейка или надпись на текстолите) и <b>номер модели машины</b>. Для замены нужны <b>оба совпадения</b>. Плата от другой серии того же бренда может подойти по разъёмам, но прошивка будет чужой — мотор или ТЭН выйдут из строя. Фотографируй свою плату до снятия.
+  </div>
+
 </main>
 
 <footer>
