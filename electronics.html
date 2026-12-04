@@ -75,6 +75,138 @@
   <figcaption>Плата управления: в центре — микроконтроллер (MCU), слева — силовые реле (ТЭН, помпа, клапаны), справа — конденсаторы и разъёмы жгутов. Прозванивай цепочку от разъёма к реле — так ищется пробитая дорожка.</figcaption>
   </figure>
 
+  <h2>Схемы платы</h2>
+
+  <figure class="fig">
+  <svg viewBox="0 0 420 150" role="img" aria-label="Цепочка питания платы управления">
+    <defs>
+      <marker id="arP" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0 0 L7 3.5 L0 7 Z" fill="#4ade80"/>
+      </marker>
+    </defs>
+    <text x="210" y="16" fill="#8b98ab" font-family="monospace" font-size="11" text-anchor="middle">ЦЕПОЧКА ПИТАНИЯ ПЛАТЫ</text>
+    <g font-family="monospace" font-size="9" text-anchor="middle">
+      <rect x="10" y="35" width="58" height="34" rx="5" fill="#1c2533" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="39" y="56" fill="#ef4444">220 В</text>
+      <rect x="88" y="35" width="58" height="34" rx="5" fill="#1c2533" stroke="#fb923c" stroke-width="1.5"/>
+      <text x="117" y="50" fill="#fb923c">предохр.</text>
+      <text x="117" y="62" fill="#8b98ab">T2A</text>
+      <rect x="166" y="35" width="58" height="34" rx="5" fill="#1c2533" stroke="#fb923c" stroke-width="1.5"/>
+      <text x="195" y="56" fill="#fb923c">варистор</text>
+      <rect x="244" y="35" width="58" height="34" rx="5" fill="#1c2533" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="273" y="50" fill="#38bdf8">диодный</text>
+      <text x="273" y="62" fill="#8b98ab">мост</text>
+      <rect x="322" y="35" width="88" height="34" rx="5" fill="#1c2533" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="366" y="50" fill="#38bdf8">C = 310 В</text>
+      <text x="366" y="62" fill="#8b98ab">10–22 мкФ</text>
+    </g>
+    <g stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#arP)">
+      <path d="M68 52 H88"/>
+      <path d="M146 52 H166"/>
+      <path d="M224 52 H244"/>
+      <path d="M302 52 H322"/>
+    </g>
+    <g font-family="monospace" font-size="9" text-anchor="middle">
+      <rect x="150" y="100" width="120" height="34" rx="5" fill="#1c2533" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="210" y="115" fill="#a78bfa">импульсный БП</text>
+      <text x="210" y="127" fill="#8b98ab">→ 5 В / 12 В</text>
+    </g>
+    <path d="M366 69 V117 H270" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#arP)"/>
+    <text x="210" y="148" fill="#8b98ab" font-family="monospace" font-size="10" text-anchor="middle">310 В постоянки → ШИМ → питание MCU и реле</text>
+  </svg>
+  <figcaption>Путь тока: сеть → предохранитель → варистор (гасит скачки) → диодный мост → сетевой конденсатор (310 В). Дальше импульсный БП делает 5 и 12 В для логики и реле. Нет 310 В — ищи предохранитель, мост, варистор.</figcaption>
+  </figure>
+
+  <figure class="fig">
+  <svg viewBox="0 0 420 235" role="img" aria-label="Разъёмы платы управления">
+    <text x="210" y="16" fill="#8b98ab" font-family="monospace" font-size="11" text-anchor="middle">РАЗЪЁМЫ ПЛАТЫ — ЧТО ЗА ЧТО ОТВЕЧАЕТ</text>
+    <rect x="140" y="28" width="140" height="190" rx="8" fill="#0d1117" stroke="#22c55e" stroke-width="2"/>
+    <text x="210" y="128" fill="#4ade80" font-family="monospace" font-size="12" text-anchor="middle">ПЛАТА</text>
+    <g font-family="monospace" font-size="9">
+      <rect x="120" y="42" width="20" height="14" rx="2" fill="#1c2533" stroke="#fb923c" stroke-width="1.2"/>
+      <text x="112" y="53" fill="#fb923c" text-anchor="end">J1 двигатель</text>
+      <rect x="120" y="72" width="20" height="14" rx="2" fill="#1c2533" stroke="#ef4444" stroke-width="1.2"/>
+      <text x="112" y="83" fill="#ef4444" text-anchor="end">J2 ТЭН</text>
+      <rect x="120" y="102" width="20" height="14" rx="2" fill="#1c2533" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="112" y="113" fill="#38bdf8" text-anchor="end">J3 помпа</text>
+      <rect x="120" y="132" width="20" height="14" rx="2" fill="#1c2533" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="112" y="143" fill="#38bdf8" text-anchor="end">J4 клапаны</text>
+      <rect x="120" y="162" width="20" height="14" rx="2" fill="#1c2533" stroke="#a78bfa" stroke-width="1.2"/>
+      <text x="112" y="173" fill="#a78bfa" text-anchor="end">J5 датчики</text>
+      <rect x="120" y="192" width="20" height="14" rx="2" fill="#1c2533" stroke="#a78bfa" stroke-width="1.2"/>
+      <text x="112" y="203" fill="#a78bfa" text-anchor="end">J6 замок</text>
+      <rect x="280" y="42" width="20" height="14" rx="2" fill="#1c2533" stroke="#22c55e" stroke-width="1.2"/>
+      <text x="308" y="53" fill="#22c55e">J7 дисплей</text>
+      <rect x="280" y="72" width="20" height="14" rx="2" fill="#1c2533" stroke="#22c55e" stroke-width="1.2"/>
+      <text x="308" y="83" fill="#22c55e">J8 кнопки</text>
+      <rect x="280" y="102" width="20" height="14" rx="2" fill="#1c2533" stroke="#facc15" stroke-width="1.2"/>
+      <text x="308" y="113" fill="#facc15">J9 прессостат</text>
+      <rect x="280" y="132" width="20" height="14" rx="2" fill="#1c2533" stroke="#facc15" stroke-width="1.2"/>
+      <text x="308" y="143" fill="#facc15">J10 NTC</text>
+      <rect x="280" y="162" width="20" height="14" rx="2" fill="#1c2533" stroke="#facc15" stroke-width="1.2"/>
+      <text x="308" y="173" fill="#facc15">J11 тахо</text>
+      <rect x="280" y="192" width="20" height="14" rx="2" fill="#1c2533" stroke="#8b98ab" stroke-width="1.2"/>
+      <text x="308" y="203" fill="#8b98ab">J12 питание</text>
+    </g>
+    <text x="210" y="230" fill="#8b98ab" font-family="monospace" font-size="10" text-anchor="middle">нумерация J1…J12 условная — сверяй с маркировкой своей платы</text>
+  </svg>
+  <figcaption>Разъёмы платы: силовые (двигатель, ТЭН, помпа, клапаны) — слева, сигнальные (датчики, дисплей, кнопки) — справа. Перед снятием сфотографируй жгуты: перепутать их — самая частая ошибка после ремонта.</figcaption>
+  </figure>
+
+  <div class="fig-grid">
+
+  <figure class="fig">
+  <svg viewBox="0 0 420 200" role="img" aria-label="Устройство реле">
+    <text x="210" y="16" fill="#8b98ab" font-family="monospace" font-size="11" text-anchor="middle">РЕЛЕ — КАК УСТРОЕНО</text>
+    <g stroke="#fb923c" stroke-width="1.5" fill="none">
+      <path d="M60 90 q10 -18 20 0 q10 18 20 0 q10 -18 20 0 q10 18 20 0"/>
+    </g>
+    <text x="100" y="120" fill="#fb923c" font-family="monospace" font-size="10" text-anchor="middle">катушка 12 В</text>
+    <text x="100" y="134" fill="#8b98ab" font-family="monospace" font-size="9" text-anchor="middle">ток → магнит</text>
+    <path d="M180 70 H300" stroke="#8b98ab" stroke-width="2.5"/>
+    <circle cx="180" cy="70" r="4" fill="#8b98ab"/>
+    <text x="240" y="60" fill="#8b98ab" font-family="monospace" font-size="10" text-anchor="middle">якорь</text>
+    <circle cx="300" cy="70" r="4" fill="#22c55e"/>
+    <circle cx="300" cy="110" r="4" fill="#22c55e"/>
+    <path d="M300 70 V110" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <text x="330" y="90" fill="#22c55e" font-family="monospace" font-size="10">контакты</text>
+    <text x="330" y="104" fill="#8b98ab" font-family="monospace" font-size="9">замкнуты</text>
+    <text x="210" y="175" fill="#8b98ab" font-family="monospace" font-size="10" text-anchor="middle">12 В на катушку → щелчок → контакты 0 Ом</text>
+  </svg>
+  <figcaption>Реле — электромагнитный выключатель. Катушка получает 12 В, якорь притягивается и замыкает силовые контакты. Не щёлкает — сгорела катушка. Щёлкает, но узел молчит — подгорели контакты.</figcaption>
+  </figure>
+
+  <figure class="fig">
+  <svg viewBox="0 0 420 200" role="img" aria-label="Симистор в цепи двигателя">
+    <defs>
+      <marker id="arS" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0 0 L7 3.5 L0 7 Z" fill="#4ade80"/>
+      </marker>
+    </defs>
+    <text x="210" y="16" fill="#8b98ab" font-family="monospace" font-size="11" text-anchor="middle">СИМИСТОР — УПРАВЛЕНИЕ МОТОРОМ</text>
+    <rect x="20" y="70" width="70" height="50" rx="5" fill="#1c2533" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="55" y="92" fill="#a78bfa" font-family="monospace" font-size="9" text-anchor="middle">MCU</text>
+    <text x="55" y="106" fill="#8b98ab" font-family="monospace" font-size="8" text-anchor="middle">сигнал</text>
+    <rect x="140" y="70" width="70" height="50" rx="5" fill="#1c2533" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="175" y="92" fill="#38bdf8" font-family="monospace" font-size="9" text-anchor="middle">оптопара</text>
+    <text x="175" y="106" fill="#8b98ab" font-family="monospace" font-size="8" text-anchor="middle">развязка</text>
+    <rect x="260" y="70" width="70" height="50" rx="5" fill="#1c2533" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="295" y="92" fill="#fb923c" font-family="monospace" font-size="9" text-anchor="middle">симистор</text>
+    <text x="295" y="106" fill="#8b98ab" font-family="monospace" font-size="8" text-anchor="middle">ключ</text>
+    <rect x="360" y="70" width="50" height="50" rx="5" fill="#1c2533" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="385" y="99" fill="#22c55e" font-family="monospace" font-size="9" text-anchor="middle">мотор</text>
+    <g stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#arS)">
+      <path d="M90 95 H140"/>
+      <path d="M210 95 H260"/>
+      <path d="M330 95 H360"/>
+    </g>
+    <text x="210" y="160" fill="#8b98ab" font-family="monospace" font-size="10" text-anchor="middle">пробит симистор → мотор крутит всегда или молчит</text>
+  </svg>
+  <figcaption>Симистор — бесконтактный ключ. MCU даёт слабый сигнал, оптопара развязывает цепи, симистор включает двигатель. Прозвони переходы: пробитый симистор = мотор работает постоянно или не работает вовсе.</figcaption>
+  </figure>
+
+  </div>
+
   <h2>Диагностика по шагам</h2>
   <ol class="steps">
     <li><b>Сними плату</b>Отключи питание и воду. Сними верхнюю крышку (2 винта сзади). Плата обычно за панелью управления сверху или снизу за передней панелью. Сфотографируй все разъёмы <b>до</b> отключения — их легко перепутать.</li>
